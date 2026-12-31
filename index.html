@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer"><title>Find a developer tool</title>
+<style id="style">* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    16px/1.5 "Segoe UI",
+    system-ui,
+    sans-serif;
+  background: #f6f6f0;
+  color: #173835;
+  --green: #114943;
+  --ink: #142e2c;
+  --muted: #516562;
+  --line: #d6dfd8;
+  --tint: #e0f2e9;
+}
+body,
+h1,
+h2,
+h3,
+dd,
+dl,
+p {
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+main {
+  max-width: 1170px;
+  margin: auto;
+  padding: 0 28px 40px;
+  overflow-wrap: anywhere;
+}
+header,
+footer,
+.actions,
+.search,
+.summary,
+.brand,
+.foot,
+.line,
+.save,
+.links,
+.tags {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header,
+footer,
+.summary,
+.foot {
+  justify-content: space-between;
+}
+header,
+.foot,
+.summary,
+footer,
+.actions,
+.links,
+.tags,
+.save {
+  flex-wrap: wrap;
+}
+header {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+button,
+input,
+select,
+.upload {
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #bacdc5;
+  border-radius: 8px;
+  padding: 10px 13px;
+  max-width: 100%;
+  min-width: 0;
+}
+button,
+.upload {
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+button:not(:disabled):hover,
+.upload:hover,
+select.active {
+  background: var(--tint);
+  border-color: var(--green);
+}
+:focus-visible,
+.upload:focus-within {
+  outline: 3px solid #ae4b00;
+  outline-offset: 3px;
+}
+a,
+.text {
+  font-size: 14px;
+  color: #076054;
+  font-weight: 650;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.text {
+  background: none;
+  padding: 4px;
+  border: 0;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  margin: 46px 0 16px;
+  color: var(--ink);
+  font-weight: 720;
+}
+.lead {
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 810px;
+  margin-bottom: 28px;
+}
+h2,
+h3 {
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+.controls,
+#builder {
+  padding: 20px 24px 15px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px #142e2c06;
+}
+.search {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--green);
+}
+.search svg {
+  flex: none;
+}
+#q {
+  border: none;
+  font-size: 18px;
+  padding: 7px 0;
+  flex: 1;
+  color: var(--ink);
+}
+#filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(224px, 100%), 1fr));
+  gap: 14px;
+  margin: 15px 0;
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 650;
+  margin-bottom: 6px;
+}
+.line {
+  gap: 5px;
+}
+.lock {
+  flex: none;
+  white-space: nowrap;
+  padding: 9px 7px;
+  font-size: 13px;
+  min-height: 44px;
+}
+.lock:disabled {
+  background: #f5f6f4;
+  color: #637670;
+  border-color: #e2e9e4;
+  cursor: default;
+}
+select {
+  width: 100%;
+  padding: 9px;
+  min-height: 44px;
+}
+.foot,
+footer,
+#hint {
+  color: var(--muted);
+  font-size: 14px;
+}
+#conflict {
+  color: #7c3e08;
+  background: #fff2d9;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+#conflict:hover {
+  background: #ffe3af;
+}
+.foot .actions {
+  margin-left: auto;
+}
+.summary {
+  margin: 28px 0 17px;
+  gap: 6px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+article {
+  display: flex;
+  flex-direction: column;
+  padding: 23px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  gap: 12px;
+  min-width: 0;
+}
+.tags {
+  gap: 6px;
+}
+.tags span,
+.badge {
+  background: var(--tint);
+  color: #055747;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+article p {
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: auto;
+}
+dl {
+  display: grid;
+  grid-template-columns: minmax(56px, auto) 1fr;
+  gap: 3px 14px;
+  font-size: 14px;
+  margin-top: 9px;
+}
+dt {
+  color: var(--muted);
+}
+dd {
+  text-align: right;
+}
+.links {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  justify-content: space-between;
+}
+.links a {
+  text-decoration: none;
+}
+.links a:hover,
+.text:hover {
+  text-decoration: underline;
+}
+.plan {
+  background: #fffaf0;
+  border-color: #e7cdab;
+}
+.badge {
+  background: #ffe4bb;
+  color: #783302;
+  align-self: flex-start;
+}
+.criterion {
+  font-weight: 600;
+}
+.solid,
+.lock[aria-pressed="true"],
+#custom {
+  color: white;
+  background: var(--green);
+  border-color: var(--green);
+}
+.solid:not(:disabled):hover,
+.lock[aria-pressed="true"]:hover,
+#custom:hover {
+  background: #0c6559;
+}
+#more {
+  text-align: center;
+  margin: 24px 0;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+#builder {
+  margin-top: 22px;
+  background: #edf5ef;
+}
+#builder p {
+  max-width: 810px;
+  margin: 10px 0;
+  color: var(--muted);
+}
+#builder .actions {
+  margin: 18px 0;
+}
+.upload {
+  margin: 0;
+  position: relative;
+}
+.upload input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  width: 100%;
+}
+#heading {
+  flex: 1;
+  min-width: min(100%, 200px);
+}
+output {
+  font-weight: 650;
+}
+@media (max-width: 920px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  main {
+    padding: 0 15px 24px;
+  }
+  header {
+    padding: 14px 0;
+    gap: 6px;
+  }
+  .brand {
+    font-size: 17px;
+    gap: 6px;
+  }
+  .brand svg {
+    width: 26px;
+  }
+  #custom {
+    padding: 9px;
+    font-size: 13px;
+  }
+  h1 {
+    margin-top: 26px;
+  }
+  .lead {
+    font-size: 16px;
+    margin-bottom: 18px;
+  }
+  .controls,
+  #builder {
+    padding: 14px;
+  }
+  #q {
+    font-size: 16px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #filters {
+    gap: 9px;
+  }
+  #filters > div {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(60px, 22%) 1fr;
+    gap: 5px;
+  }
+  #filters label {
+    margin: 0;
+  }
+  .line {
+    min-width: 0;
+  }
+  .foot {
+    gap: 5px;
+  }
+  article {
+    padding: 18px;
+  }
+  .summary {
+    margin: 18px 0 12px;
+  }
+}
+@media (min-width: 921px) {
+  .grid:has(.plan:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+</style></head><body>
+<main id="initial"><h1>Find a developer tool</h1><section class="grid"><article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/lora-fit-map">LoRA Fit Map</a></h2><p>Check LoRA rank conflicts and missing base projections from Safetensors headers before loading a model.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/sticky-sweep">Sticky Sweep</a></h2><p>Measure where a sticky header lets go and compare scroll traces across browsers.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/pathsolo">Pathsolo</a></h2><p>Spot GitHub Actions path filters that stopped selecting a file when it changes alone.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/kitfold-html">Kitfold</a></h2><p>Bundle standalone HTML apps into one file. Let readers export their own smaller offline kits.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/cron-rehearsal">Cron Rehearsal</a></h2><p>Compare the next scheduled runs from two Node cron engines and save a minimal failing example.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/kafka-route-diff">Kafka Route Diff</a></h2><p>Compare how Kafka clients assign the same keys to partitions before changing producers.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/agents-md-impact">AGENTS.md Impact</a></h2><p>See where an instruction budget cuts off Codex rules after a Git change.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/one-ink">One Ink</a></h2><p>Find a text color that meets contrast targets across several surfaces or isolate conflicting backgrounds.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/nbscalpel">nbscalpel</a></h2><p>Shrink a Jupyter notebook by removing the fewest eligible outputs needed to meet a byte budget.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/arb-atlas">ARB Atlas</a></h2><p>Trace a Flutter message through locale fallback files and group missing translations by the fix location.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/bidi-assert">bidi-assert</a></h2><p>Check the visible order of mixed Arabic and Latin words or punctuation inside a browser.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/leaflet-wrapfit">Leaflet Wrapfit</a></h2><p>Fit map bounds around routes and markers that cross the international date line.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/actions-gap-map">Actions Gap Map</a></h2><p>See how much time elapsed before jobs ran or between jobs in a GitHub Actions workflow.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/mcp-order-check">MCP Order Check</a></h2><p>Reproduce tool ordering changes when MCP servers finish discovery in different orders.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/case-origin">case-origin</a></h2><p>Find the commit that introduced file paths differing only by case on Windows or macOS.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/pairshift">Pairshift</a></h2><p>Compare which rows a pandas join pairs before and after a change to matching keys.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/parquet-heads">Parquet Heads</a></h2><p>See which Parquet columns depend on the first file and plan a lazy Polars union scan.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/har-echoes">HAR Echoes</a></h2><p>Identify browser requests that returned identical response bodies under different URLs.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/webfont-gaps">Webfont Gaps</a></h2><p>Locate characters missing from a webfont or excluded by its CSS font ranges.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/abi-grid">ABI Grid</a></h2><p>Compare the native libraries in Android APKs and app bundles across CPU architectures.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/swiftpin-ci">SwiftPin CI</a></h2><p>Check which Swift package lockfiles a clean Xcode Cloud checkout will contain.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/skillpack-diff">Skillpack Diff</a></h2><p>Trace files referenced by an agent skill that are missing from the installed package.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/chunktrail">Chunktrail</a></h2><p>Detect ambiguous or incorrect character offsets when a RAG citation repeats in the source text.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/svg-paint-trace">SVG Paint Trace</a></h2><p>Find which inline SVG gradient actually controls the pixels when several IDs collide.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/sqlite-fk-trace">SQLite FK Trace</a></h2><p>Locate the offending rows behind foreign key violations in SQLite WITHOUT ROWID tables.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/compose-profile-plan">Compose Profile Plan</a></h2><p>Choose the smallest Docker Compose profile sets that satisfy service dependencies.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/cuttrace">Cuttrace</a></h2><p>Trace a stream-copy video edit back to matching frame ranges in the original footage.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/page-order-diff">Page Order Diff</a></h2><p>Compare reading order in two PDF parser exports and locate swapped paragraphs.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/godot-frame-gutters">Godot Frame Gutters</a></h2><p>Reduce sprite bleeding by extending atlas edges while preserving Godot animation timing.</p></article>
+<article><h2><a rel="noreferrer" href="https://github.com/abdallah-mosulhy/pytest-fixture-fanout">pytest Fixture Fanout</a></h2><p>Identify expensive fixtures that run on multiple pytest-xdist workers.</p></article></section></main>
+<script type="application/json" id="data">{"csv":"name,summary,url,demo,keywords,Area,Input,Task,Runtime\nLoRA Fit Map,Check LoRA rank conflicts and missing base projections from Safetensors headers before loading a model.,https://github.com/abdallah-mosulhy/lora-fit-map,https://abdallah-mosulhy.github.io/lora-fit-map/,PEFT weights fine tuning محول أوزان ذكاء,AI,Model files,Check compatibility,Browser|Node.js\nSticky Sweep,Measure where a sticky header lets go and compare scroll traces across browsers.,https://github.com/abdallah-mosulhy/sticky-sweep,https://abdallah-mosulhy.github.io/sticky-sweep/,Playwright CSS sticky متصفح تمرير,Web,Web page,Debug rendering,Browser|Node.js\nPathsolo,Spot GitHub Actions path filters that stopped selecting a file when it changes alone.,https://github.com/abdallah-mosulhy/pathsolo,,workflow monorepo paths مسارات,CI & Git,Git repository,Check coverage,Python\nKitfold,Bundle standalone HTML apps into one file. Let readers export their own smaller offline kits.,https://github.com/abdallah-mosulhy/kitfold-html,https://abdallah-mosulhy.github.io/kitfold-html/,offline portable بدون إنترنت أدوات,Web,Web page,Package files,Browser|Node.js\nCron Rehearsal,Compare the next scheduled runs from two Node cron engines and save a minimal failing example.,https://github.com/abdallah-mosulhy/cron-rehearsal,https://abdallah-mosulhy.github.io/cron-rehearsal/,scheduler time zones DST جدولة,Infrastructure,Configuration,Compare versions,Node.js\nKafka Route Diff,Compare how Kafka clients assign the same keys to partitions before changing producers.,https://github.com/abdallah-mosulhy/kafka-route-diff,https://abdallah-mosulhy.github.io/kafka-route-diff/,event streams kafka librdkafka Partition رسائل,Data,Events,Check compatibility,Browser|Node.js\nAGENTS.md Impact,See where an instruction budget cuts off Codex rules after a Git change.,https://github.com/abdallah-mosulhy/agents-md-impact,https://abdallah-mosulhy.github.io/agents-md-impact/,coding agents instructions سياق تعليمات,AI|CI & Git,Git repository,Check coverage,Node.js\nOne Ink,Find a text color that meets contrast targets across several surfaces or isolate conflicting backgrounds.,https://github.com/abdallah-mosulhy/one-ink,,wcag contrast colour ألوان تباين,Web|Design,Colors,Check accessibility,Browser|Node.js\nnbscalpel,Shrink a Jupyter notebook by removing the fewest eligible outputs needed to meet a byte budget.,https://github.com/abdallah-mosulhy/nbscalpel,,ipynb large notebook دفاتر حجم,Data,Notebook,Reduce size,Python\nARB Atlas,Trace a Flutter message through locale fallback files and group missing translations by the fix location.,https://github.com/abdallah-mosulhy/arb-atlas,,i18n l10n language ترجمة فلاتر,Mobile|Languages,Translations,Check coverage,Browser|Node.js\nbidi-assert,Check the visible order of mixed Arabic and Latin words or punctuation inside a browser.,https://github.com/abdallah-mosulhy/bidi-assert,,rtl i18n Playwright عربي اتجاه النص,Web|Languages,Web page,Debug rendering,Browser|Node.js\nLeaflet Wrapfit,Fit map bounds around routes and markers that cross the international date line.,https://github.com/abdallah-mosulhy/leaflet-wrapfit,,GIS antimeridian routes خرائط,Web,Coordinates,Debug rendering,Browser|Node.js\nActions Gap Map,See how much time elapsed before jobs ran or between jobs in a GitHub Actions workflow.,https://github.com/abdallah-mosulhy/actions-gap-map,,timeline duration waiting وقت انتظار,CI & Git,Job records,Trace performance,Python\nMCP Order Check,Reproduce tool ordering changes when MCP servers finish discovery in different orders.,https://github.com/abdallah-mosulhy/mcp-order-check,,prompt cache tools agents ترتيب,AI,Client code,Check compatibility,Node.js\ncase-origin,Find the commit that introduced file paths differing only by case on Windows or macOS.,https://github.com/abdallah-mosulhy/case-origin,,checkout collisions merge أسماء ملفات,CI & Git,Git repository,Find a cause,Python\nPairshift,Compare which rows a pandas join pairs before and after a change to matching keys.,https://github.com/abdallah-mosulhy/pairshift,,CSV pandas joins data دمج جداول,Data,Tables,Compare versions,Python\nParquet Heads,See which Parquet columns depend on the first file and plan a lazy Polars union scan.,https://github.com/abdallah-mosulhy/parquet-heads,,schema drift pyarrow أعمدة بيانات,Data,Tables,Check compatibility,Python\nHAR Echoes,Identify browser requests that returned identical response bodies under different URLs.,https://github.com/abdallah-mosulhy/har-echoes,,har cache assets requests شبكة متصفح,Web,Network capture,Trace performance,Browser|Node.js\nWebfont Gaps,Locate characters missing from a webfont or excluded by its CSS font ranges.,https://github.com/abdallah-mosulhy/webfont-gaps,,fonts unicode css i18n خطوط حروف,Web|Languages,Translations,Check coverage,Python\nABI Grid,Compare the native libraries in Android APKs and app bundles across CPU architectures.,https://github.com/abdallah-mosulhy/abi-grid,,AAB ABI android libraries أندرويد,Mobile,App package,Check compatibility,Browser|Node.js\nSwiftPin CI,Check which Swift package lockfiles a clean Xcode Cloud checkout will contain.,https://github.com/abdallah-mosulhy/swiftpin-ci,,ios SwiftPM Package.resolved آيفون,CI & Git|Mobile,Git repository,Check coverage,Python\nSkillpack Diff,Trace files referenced by an agent skill that are missing from the installed package.,https://github.com/abdallah-mosulhy/skillpack-diff,,SKILL.md zip broken links مهارات,AI,App package,Check coverage,Python\nChunktrail,Detect ambiguous or incorrect character offsets when a RAG citation repeats in the source text.,https://github.com/abdallah-mosulhy/chunktrail,,splitter RAG chunks retrieval مصادر نصوص,AI|Data,Documents,Find a cause,Python\nSVG Paint Trace,Find which inline SVG gradient actually controls the pixels when several IDs collide.,https://github.com/abdallah-mosulhy/svg-paint-trace,,Playwright svg gradient تدرج,Web|Design,Web page,Debug rendering,Node.js\nSQLite FK Trace,Locate the offending rows behind foreign key violations in SQLite WITHOUT ROWID tables.,https://github.com/abdallah-mosulhy/sqlite-fk-trace,,database sqlite مفاتيح قاعدة بيانات,Data,Tables,Find a cause,Python\nCompose Profile Plan,Choose the smallest Docker Compose profile sets that satisfy service dependencies.,https://github.com/abdallah-mosulhy/compose-profile-plan,,containers docker profiles حاويات,Infrastructure,Configuration,Find a cause,Python\nCuttrace,Trace a stream-copy video edit back to matching frame ranges in the original footage.,https://github.com/abdallah-mosulhy/cuttrace,,ffmpeg match cuts فيديو مونتاج,Media,Video,Find a cause,Node.js\nPage Order Diff,Compare reading order in two PDF parser exports and locate swapped paragraphs.,https://github.com/abdallah-mosulhy/page-order-diff,,MinerU docling pdf ترتيب قراءة,AI|Data,Documents,Compare versions,Browser|Node.js\nGodot Frame Gutters,Reduce sprite bleeding by extending atlas edges while preserving Godot animation timing.,https://github.com/abdallah-mosulhy/godot-frame-gutters,,game sprites tiles ألعاب,Media|Design,Sprites,Package files,Godot\npytest Fixture Fanout,Identify expensive fixtures that run on multiple pytest-xdist workers.,https://github.com/abdallah-mosulhy/pytest-fixture-fanout,,testing parallel fixture worker اختبارات,CI & Git,Job records,Trace performance,Python\n","title":"Find a developer tool"}</script>
+<script id="logic">/*
+MIT License
+
+Copyright (c) 2026 Abdallah Mosulhy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+(()=>{
+const MAX_BYTES = 2 * 1024 * 1024;
+const clean = (s) => s.normalize("NFKC").toLowerCase().trim();
+function parseCSV(source) {
+  if (typeof source !== "string" || new TextEncoder().encode(source).length > MAX_BYTES)
+    throw Error("Use a UTF-8 CSV up to 2 MiB.");
+  const text = source.replace(/^\uFEFF/, "");
+  if (/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/.test(text))
+    throw Error("Unexpected control character in CSV.");
+  const rows = [];
+  let row = [],
+    field = "",
+    quoted = false,
+    closed = false;
+  const endField = () => {
+    if (row.length >= 21) throw Error("Use at most 21 columns.");
+    row.push(field.trim());
+    field = "";
+    closed = false;
+  };
+  const endRow = () => {
+    endField();
+    if (row.length > 1 || row[0] !== "") rows.push(row);
+    row = [];
+    if (rows.length > 5001) throw Error("Use at most 5,000 items.");
+  };
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch !== '"') field += ch;
+      else if (text[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else {
+        quoted = false;
+        closed = true;
+      }
+    } else if (ch === ",") endField();
+    else if (ch === "\r" || ch === "\n") {
+      endRow();
+      if (ch === "\r" && text[i + 1] === "\n") i++;
+    } else if (closed)
+      throw Error("Unexpected text after closing quote at row " + (rows.length + 1));
+    else if (ch === '"') {
+      if (field) throw Error("Unexpected quote at row " + (rows.length + 1));
+      quoted = true;
+    } else field += ch;
+  }
+  if (quoted) throw Error("Unclosed quoted field.");
+  if (field || closed || row.length) endRow();
+  return rows;
+}
+
+function link(value, row) {
+  if (!value) return "";
+  try {
+    const u = new URL(value);
+    if (
+      !["http:", "https:"].includes(u.protocol) ||
+      u.username ||
+      u.password ||
+      !/^https?:\/\//i.test(value) ||
+      /[\s\\]/.test(value)
+    )
+      throw Error();
+    return u.href;
+  } catch {
+    throw Error("Expected an absolute HTTP(S) link without credentials at row " + row);
+  }
+}
+
+function catalog(text) {
+  const [columns, ...records] = parseCSV(text);
+  const meta = ["name", "summary", "url", "demo", "keywords"];
+  if (!columns || !records.length || !["name", "summary", "url"].every((k) => columns.includes(k)))
+    throw Error("Include name, summary, url and at least one item.");
+  if (
+    columns.some((c) => !c || c.length > 64) ||
+    new Set(columns.map(clean)).size !== columns.length
+  )
+    throw Error("Use unique nonempty headings up to 64 characters.");
+  const labels = columns.filter((c) => !meta.includes(c));
+  if (!labels.length || labels.length > 16) throw Error("Use 1 to 16 filter columns.");
+  const options = labels.map(() => new Set());
+  const names = new Set();
+  const items = records.map((fields, i) => {
+    const row = i + 2;
+    if (fields.length !== columns.length) throw Error("Wrong number of cells at row " + row);
+    const get = (c) => fields[columns.indexOf(c)] ?? "";
+    const name = get("name"),
+      summary = get("summary");
+    if (!name || !summary || name.length > 120 || summary.length > 600)
+      throw Error("Check name (1–120) and summary (1–600) at row " + row);
+    if (names.has(clean(name))) throw Error("Duplicate name at row " + row);
+    names.add(clean(name));
+    const values = labels.map((key, idx) => {
+      const parts = [
+        ...new Set(
+          get(key)
+            .split("|")
+            .map((v) => v.trim()),
+        ),
+      ];
+      if (parts.length > 20 || parts.some((v) => !v || v.length > 80))
+        throw Error(
+          "Check " + key + " at row " + row + ". Use 1–20 nonempty values up to 80 characters.",
+        );
+      for (const v of parts) options[idx].add(v);
+      if (options[idx].size > 150)
+        throw Error("Over 150 choices for " + key + ". Use keywords for free text.");
+      return parts;
+    });
+    const search = clean([name, summary, get("keywords"), ...values.flat()].join(" "));
+    return {
+      name,
+      summary,
+      url: link(get("url"), row),
+      demo: link(get("demo"), row),
+      values,
+      search,
+    };
+  });
+  return { items, labels, options: options.map((o) => [...o].sort()) };
+}
+
+// Each row defines its own set of failed tests. For an exact minimum,
+// count the smallest sets among rows passing every locked requirement.
+function solve(data, choices = [], query = "", locked = new Set()) {
+  const { items, labels } = data;
+  const active = [];
+  for (let i = 0; i < labels.length; i++) if (choices[i]) active.push(i);
+  const words = clean(query).split(/\s+/).filter(Boolean);
+  if (words.length) active.push(-1);
+  const matches = [],
+    plans = new Map(),
+    counts = labels.map(() => new Map());
+  let best = Infinity;
+  for (const item of items) {
+    const miss = active.filter((idx) =>
+      idx === -1
+        ? !words.every((t) => item.search.includes(t))
+        : !item.values[idx].includes(choices[idx]),
+    );
+    if (!miss.length) matches.push(item);
+    // Counts reflect all other filters. Replacing one choice need not clear it first.
+    if (miss.length <= 1) {
+      for (let i = 0; i < labels.length; i++) {
+        if (miss.length && miss[0] !== i) continue;
+        for (const key of item.values[i]) counts[i].set(key, (counts[i].get(key) || 0) + 1);
+      }
+    }
+    if (miss.some((k) => locked.has(k)) || miss.length > best) continue;
+    if (miss.length < best) {
+      best = miss.length;
+      plans.clear();
+    }
+    if (!miss.length) continue;
+    const id = miss.join(",");
+    if (!plans.has(id)) plans.set(id, { drop: miss, count: 0, example: item.name });
+    plans.get(id).count++;
+  }
+  const alternatives = [...plans.values()].sort((a, b) => b.count - a.count);
+  let suggest = null,
+    worst = matches.length;
+  for (const [i, m] of counts.entries()) {
+    if (choices[i] || !m.size) continue;
+    const top = Math.max(...m.values());
+    if (top < worst) {
+      suggest = i;
+      worst = top;
+    }
+  }
+  return {
+    matches,
+    alternatives,
+    suggest,
+    worst,
+    counts,
+    minimum: best === Infinity ? null : best,
+    active,
+  };
+}
+
+function diagnostics(data) {
+  // Enumerate incompatible value pairs and their first concrete example per facet pair.
+  const pairs = [];
+  for (let i = 0; i < data.labels.length; i++) {
+    for (let j = i + 1; j < data.labels.length; j++) {
+      const present = new Map();
+      for (const item of data.items) {
+        for (const a of item.values[i]) {
+          if (!present.has(a)) present.set(a, new Set());
+          for (const b of item.values[j]) present.get(a).add(b);
+        }
+      }
+      let missing = 0,
+        witness = null;
+      for (const a of data.options[i])
+        for (const b of data.options[j]) {
+          if (!present.get(a).has(b)) {
+            missing++;
+            witness ??= [a, b];
+          }
+        }
+      if (missing) pairs.push({ fields: [data.labels[i], data.labels[j]], missing, witness });
+    }
+  }
+  return { items: data.items.length, facets: data.labels.length, pairs };
+}
+
+const esc = (s) =>
+  s
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+function render(csv, title, logic, style) {
+  const { items } = catalog(csv);
+  title = title.trim();
+  if (!title || title.length > 100) throw Error("Use a title of 1–100 characters.");
+  const pack = JSON.stringify({ csv, title }).replaceAll("<", "\\u003c");
+  const simple = items
+    .map(
+      (row) =>
+        "<article><h2>" +
+        (row.url
+          ? '<a rel="noreferrer" href="' + esc(row.url) + '">' + esc(row.name) + "</a>"
+          : esc(row.name)) +
+        "</h2><p>" +
+        esc(row.summary) +
+        "</p></article>",
+    )
+    .join("\n");
+  const end = "<" + "/script>";
+  return [
+    "<!doctype html>",
+    '<html lang="en"><head><meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'\">",
+    '<meta name="referrer" content="no-referrer"><title>' + esc(title) + "</title>",
+    '<style id="style">' + style + "</style></head><body>",
+    '<main id="initial"><h1>' +
+      esc(title) +
+      '</h1><section class="grid">' +
+      simple +
+      "</section></main>",
+    '<script type="application/json" id="data">' + pack + end,
+    '<script id="logic">' + logic + end,
+    "</body></html>",
+    "",
+  ].join("\n");
+}
+
+const by = (id) => document.getElementById(id);
+const node = (tag, text = "", css = "") => {
+  const n = document.createElement(tag);
+  n.textContent = text;
+  n.className = css;
+  return n;
+};
+const button = (text, fn, css = "") => {
+  const b = node("button", text, css);
+  b.onclick = fn;
+  return b;
+};
+const original = JSON.parse(by("data").textContent);
+const shell = node("main");
+shell.innerHTML =
+  '<header><div class="brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#114943"/><path d="M10 25V10m0 11c0-7 13-2 13-10" stroke="#fefbee" stroke-linecap="round" stroke-width="3" fill="none"/><circle cx="23" cy="10" r="4" fill="#ffb667"/></svg>Facet Detour</div><button id="custom" aria-controls="builder" aria-expanded="false">Build your own ↗</button></header>' +
+  '<section id="builder" hidden><h2>Make a finder from a CSV</h2><p>Use name, summary and url (links can be blank). Add filter columns and separate values with |. Optional demo and keywords columns are supported. UTF-8, up to 2 MiB.</p><div class="actions"><button id="sample">Get example CSV</button><label class="upload">Open CSV<input type="file" id="local" accept=".csv,text/csv"></label><button id="restore">Restore original</button></div>' +
+  '<div class="save"><label for="heading">Page title</label><input id="heading" maxlength="100"><button id="download" class="solid">Save finder ↓</button></div><p>Files stay in this tab. The HTML contains every row and keyword, even when filtered. Check links and remove private data before sharing.</p><output id="notice"></output></section>' +
+  '<h1 id="title" dir="auto"></h1><p class="lead">Filter the list. If nothing fits, see the fewest changes that bring results back.</p>' +
+  '<section class="controls" aria-label="Filters"><div class="search"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></g></svg><input type="search" dir="auto" id="q" maxlength="160" placeholder="Search by keyword" aria-label="Search"></div><div id="filters"></div>' +
+  '<div class="foot"><span>Lock a choice to keep it in every suggestion.</span><div class="actions"><button class="text" id="conflict">Try a conflict</button><button class="text" id="reset">Reset all</button></div></div></section>' +
+  '<div class="summary"><h2 id="total" role="status" tabindex="-1"></h2><div id="hint"></div></div><section id="cards" class="grid"></section><div id="more"></div>' +
+  '<footer><span>Built with <a href="https://github.com/abdallah-mosulhy/facet-detour" rel="noreferrer">Facet Detour</a></span><span>Works offline · Links open external sites</span></footer>';
+by("initial").replaceWith(shell);
+let data,
+  csv,
+  choices,
+  locks,
+  fields,
+  gap,
+  readId = 0;
+const query = by("q");
+function clearAll() {
+  choices = data.labels.map(() => "");
+  locks = new Set();
+  query.value = "";
+}
+function lockButton(i) {
+  return button(
+    "Lock",
+    () => {
+      if (locks.has(i)) locks.delete(i);
+      else locks.add(i);
+      paint();
+    },
+    "lock",
+  );
+}
+const searchLock = lockButton(-1);
+query.after(searchLock);
+function load(text, title) {
+  const next = catalog(text);
+  data = next;
+  csv = text;
+  by("heading").value = title;
+  document.title = by("title").textContent = title;
+  clearAll();
+  by("filters").replaceChildren();
+  fields = data.labels.map((name, i) => {
+    const wrap = node("div"),
+      label = node("label", name),
+      select = node("select"),
+      pin = lockButton(i),
+      row = node("div", "", "line");
+    label.htmlFor = select.id = "choice" + i;
+    select.append(new Option("Any", ""));
+    for (const v of data.options[i]) select.append(new Option(v, v));
+    select.onchange = () => {
+      choices[i] = select.value;
+      if (!select.value) locks.delete(i);
+      paint();
+    };
+    row.append(select, pin);
+    wrap.append(label, row);
+    by("filters").append(wrap);
+    return { pin, select };
+  });
+  gap = diagnostics(data).pairs[0];
+  by("conflict").hidden = !gap;
+  paint();
+}
+function pinState(pin, i) {
+  const on = locks.has(i);
+  pin.textContent = on ? "Locked" : "Lock";
+  pin.setAttribute("aria-label", "Lock " + (i < 0 ? "search" : data.labels[i]));
+  pin.setAttribute("aria-pressed", String(on));
+  pin.disabled = i === -1 ? !query.value.trim() : !choices[i];
+}
+function card(item) {
+  const el = node("article"),
+    tags = node("div", "", "tags");
+  for (const v of item.values[0]) tags.append(node("span", v));
+  const name = node("h3", item.name),
+    summary = node("p", item.summary);
+  name.dir = summary.dir = "auto";
+  el.append(tags, name, summary);
+  const info = node("dl");
+  for (let i = 1; i < data.labels.length; i++) {
+    info.append(node("dt", data.labels[i]), node("dd", item.values[i].join(" · ")));
+  }
+  if (info.children.length) el.append(info);
+  const links = node("div", "", "links");
+  for (const [url, label] of [
+    [item.url, item.url.startsWith("https://github.com/") ? "GitHub ↗" : "Open link ↗"],
+    [item.demo, "Live demo ↗"],
+  ]) {
+    if (!url) continue;
+    const a = node("a", label);
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.setAttribute("aria-label", label + " for " + item.name);
+    links.append(a);
+  }
+  if (links.children.length) el.append(links);
+  return el;
+}
+function detour({ drop, count, example }) {
+  const el = node("article", "", "plan");
+  el.append(
+    node("span", count === 1 ? "1 match" : count + " matches", "badge"),
+    node("h3", "Remove"),
+  );
+  for (const i of drop)
+    el.append(
+      node(
+        "div",
+        i < 0 ? "Search · " + query.value : data.labels[i] + " · " + choices[i],
+        "criterion",
+      ),
+    );
+  el.append(
+    node("p", "Example — " + example),
+    button(
+      "Apply change →",
+      () => {
+        for (const i of drop)
+          if (i < 0) query.value = "";
+          else choices[i] = "";
+        paint();
+        by("total").focus();
+      },
+      "solid",
+    ),
+  );
+  return el;
+}
+function paint() {
+  const { matches, counts, alternatives, minimum, suggest, worst } = solve(
+    data,
+    choices,
+    query.value,
+    locks,
+  );
+  fields.forEach(({ pin, select }, i) => {
+    pinState(pin, i);
+    for (const opt of select.options)
+      if (opt.value) opt.text = opt.value + " (" + (counts[i].get(opt.value) || 0) + ")";
+    select.value = choices[i];
+    select.classList.toggle("active", !!choices[i]);
+  });
+  by("conflict").hidden = !gap || !!query.value || choices.some(Boolean);
+  pinState(searchLock, -1);
+  const hint = by("hint"),
+    cards = by("cards"),
+    more = by("more");
+  hint.replaceChildren();
+  cards.replaceChildren();
+  more.replaceChildren();
+  by("total").textContent = matches.length
+    ? matches.length + " of " + data.items.length + " results"
+    : "No exact matches";
+  if (matches.length && suggest !== null) {
+    hint.append(
+      button(
+        "Try " + data.labels[suggest] + " → at most " + worst + " left",
+        () => fields[suggest].select.focus(),
+        "text",
+      ),
+    );
+  } else if (minimum === null)
+    hint.textContent = "No row meets the locked choices. Unlock or change one to continue.";
+  else if (minimum)
+    hint.textContent =
+      "Remove " +
+      minimum +
+      (minimum === 1 ? " condition" : " conditions") +
+      " · " +
+      alternatives.length +
+      (alternatives.length === 1 ? " way" : " ways") +
+      " to recover";
+  const list = matches.length ? matches : alternatives;
+  let index = 0;
+  function show() {
+    const next = list.slice(index, index + 12);
+    for (const item of next) cards.append(matches.length ? card(item) : detour(item));
+    index += next.length;
+    more.replaceChildren();
+    if (index < list.length)
+      more.append(
+        button("Show more (" + (list.length - index) + " left)", () => {
+          const first = index;
+          show();
+          cards.children[first].tabIndex = -1;
+          cards.children[first].focus();
+        }),
+      );
+  }
+  show();
+}
+query.oninput = () => {
+  if (!query.value.trim()) locks.delete(-1);
+  paint();
+};
+by("conflict").onclick = () => {
+  clearAll();
+  gap.fields.forEach((k, i) => (choices[data.labels.indexOf(k)] = gap.witness[i]));
+  paint();
+  by("total").focus();
+};
+by("reset").onclick = () => {
+  clearAll();
+  paint();
+  query.focus();
+};
+by("custom").onclick = () => {
+  const open = by("builder").hidden;
+  by("builder").hidden = !open;
+  by("custom").setAttribute("aria-expanded", String(open));
+  by("custom").textContent = open ? "Close builder ×" : "Build your own ↗";
+};
+const notify = (msg) => (by("notice").textContent = msg);
+by("restore").onclick = () => {
+  readId++;
+  by("download").disabled = false;
+  load(original.csv, original.title);
+  notify("Restored the original list.");
+};
+by("heading").oninput = (e) =>
+  (document.title = by("title").textContent = e.target.value.trim() || "Untitled");
+by("local").onchange = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const id = ++readId;
+  e.target.value = "";
+  by("download").disabled = true;
+  try {
+    if (file.size > MAX_BYTES) throw Error("Use a CSV up to 2 MiB.");
+    const buf = await file.arrayBuffer();
+    if (id !== readId) return;
+    load(
+      new TextDecoder("utf-8", { fatal: true }).decode(buf),
+      file.name.replace(/\.csv$/i, "").slice(0, 100) || "New finder",
+    );
+    notify("Loaded " + data.items.length + " rows and " + data.labels.length + " filters.");
+  } catch (err) {
+    if (id === readId) notify(err.message + " The current list is unchanged.");
+  } finally {
+    if (id === readId) by("download").disabled = false;
+  }
+};
+function save(name, type, text) {
+  const a = node("a");
+  a.download = name;
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  a.href = url;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+by("download").onclick = () => {
+  try {
+    save(
+      "finder.html",
+      "text/html;charset=utf-8",
+      render(csv, by("heading").value, by("logic").textContent, by("style").textContent),
+    );
+    notify("Exported the full list. Filters will start empty.");
+  } catch (e) {
+    notify(e.message);
+  }
+};
+by("sample").onclick = () =>
+  save(
+    "example.csv",
+    "text/csv;charset=utf-8",
+    "name,summary,url,Room,Equipment,Seats\nCedar,Bright workshop space near the entrance.,,Indoor,Projector|Board,12\nIris,Quiet room with a long table.,,Indoor,Board,6\nTerrace,Shaded terrace open in summer.,,Outdoor,Board,12\nStudio,Acoustic panels and a large screen.,,Indoor,Projector|Microphone,6\n",
+  );
+load(original.csv, original.title);
+
+})();</script>
+</body></html>

@@ -1,0 +1,33 @@
+{
+  "name": "facet-detour",
+  "version": "1.0.0",
+  "description": "Turn CSV into an offline finder with exact minimal filter repairs.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Abdallah Mosulhy",
+  "repository": "github:abdallah-mosulhy/facet-detour",
+  "homepage": "https://abdallah-mosulhy.github.io/facet-detour/",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./engine.mjs",
+    "./cli": "./cli.mjs"
+  },
+  "bin": {
+    "facet-detour": "cli.mjs"
+  },
+  "files": [
+    "engine.mjs",
+    "cli.mjs",
+    "make.mjs",
+    "ui.mjs",
+    "style.css",
+    "example.csv"
+  ],
+  "scripts": {
+    "test": "node --test engine.test.mjs",
+    "build": "node bundle.mjs",
+    "test:browser": "node browser.cjs"
+  }
+}
