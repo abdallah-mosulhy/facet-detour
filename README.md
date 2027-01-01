@@ -1,10 +1,17 @@
-# Facet Detour
+# Facet Detour · Offline faceted search for CSV directories
 
 Turn a CSV into a searchable directory you can send as **one offline HTML file**. When filters produce zero results, readers see every shortest way back, how many results each change restores and an example. Lock the requirements that matter.
 
-[Try the developer tool finder](https://abdallah-mosulhy.github.io/facet-detour/) · [Download offline HTML](https://github.com/abdallah-mosulhy/facet-detour/releases/download/v1.0.0/facet-detour.html) · [Node package](https://github.com/abdallah-mosulhy/facet-detour/releases/download/v1.0.0/facet-detour-1.0.0.tgz) · [العربية](README.ar.md)
+[Try the developer tool finder](https://abdallah-mosulhy.github.io/facet-detour/) · [Download offline HTML](https://github.com/abdallah-mosulhy/facet-detour/releases/download/v1.0.0/facet-detour.html) · [Node package](https://github.com/abdallah-mosulhy/facet-detour/releases/download/v1.0.0/facet-detour-1.0.0.tgz) · [العربية](README.ar.md) · [More examples](https://abdallah-mosulhy.github.io/kitfold-html/examples.html)
+
+[![AI + Colors → Relax one filter → Recover results](walkthrough.gif)](https://abdallah-mosulhy.github.io/facet-detour/)
+
+<details>
+<summary>View the original still image</summary>
 
 [![AI and Colors have no common matches. Removing Colors recovers six results. Removing AI recovers one.](preview.png)](https://abdallah-mosulhy.github.io/facet-detour/)
+
+</details>
 
 ## Take a 30-second tour
 
@@ -91,3 +98,8 @@ node browser.cjs
 The tests compare the solver with exhaustive subset enumeration over 400 seeded cases. Browser checks cover local imports, exports, fallback content, locked conflicts and mobile widths. Set `CHROME_CHANNEL=chrome` to test installed Chrome instead of bundled Chromium. Regenerate `index.html` after changes to the example or application. Publish that single file on any static host that permits inline scripts and styles.
 
 [MIT](LICENSE)
+
+## Related tools
+
+- [Kitfold](https://github.com/abdallah-mosulhy/kitfold-html) — Collect standalone apps in one file and use them offline.
+- [CSV Witness](https://github.com/abdallah-mosulhy/duckdb-csv-witness) — See which records DuckDB skipped and which values changed.
